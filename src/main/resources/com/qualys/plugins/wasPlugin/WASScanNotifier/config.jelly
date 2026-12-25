@@ -62,158 +62,10 @@
 		}
 
 	</style>
-	<script type="text/javascript">
-		function docReady1() {
-		var otherAuthTr = document.getElementsByName("_.authRecordId")[0].parentNode.parentNode;
-		var otherOptionTr = document.getElementsByName("_.optionProfileId")[0].parentNode.parentNode;
-		var xHrsTr = document.getElementsByName("_.cancelHours")[0].parentNode.parentNode;
-		var apiServerTr = document.getElementsByName("_.apiServer")[0].parentNode.parentNode;
-
-		otherOptionTr.style.display = 'none';
-		otherAuthTr.style.display = 'none';
-		xHrsTr.style.display = 'none';
-
-		optionAuthOnChange();
-		optionProfileOnChange();
-		optionHoursOnChange();
-		optionPlatformOnChange();
-
-		if(document.getElementById("platform").value == "PCP"){
-		apiServerTr.style.display = 'table-row';
-		if (apiServerTr.next()) {
-		apiServerTr.next().style.display='table-row';
-		}
-		}
-
-		if(document.getElementById("optionProfile").value == "other"){
-		otherOptionTr.style.display = 'table-row';
-		if (otherOptionTr.next()) {
-		otherOptionTr.next().style.display='table-row';
-		}
-		}
-
-		if(document.getElementById("authRecord").value == "other"){
-		otherAuthTr.style.display = 'table-row';
-		if (otherAuthTr.next()) {
-		otherAuthTr.next().style.display='table-row';
-		}
-		}
-
-		if(document.getElementById("cancelOptions").value == "xhours"){
-		xHrsTr.style.display = 'table-row';
-		}
-		}
-
-
-		function getInfoAPI(checkUrl) {
-		var apiServer = document.getElementById("apiServer").value;
-		var credsId = document.getElementsByName('_.credsId')[0].value;
-		var useProxy = document.getElementsByName("useProxy")[0].checked;
-		var proxyServer = document.getElementById("proxyServer").value;
-		var proxyPort = document.getElementById("proxyPort").value;
-		var proxyUsername = document.getElementById("proxyUsername").value;
-		var proxyPassword= document.getElementById("proxyPassword").value;
-
-		if (/\S/.test(apiServer) &amp;&amp; /\S/.test(credsId)) {
-		var parameters = {
-		"apiServer": apiServer,
-		"credsId": credsId,
-		"proxyServer": proxyServer,
-		"proxyPort": proxyPort,
-		"proxyUsername": proxyUsername,
-		"proxyPassword": proxyPassword,
-		"useProxy": useProxy
-		};
-
-		new Ajax.Request(checkUrl + 'getWebAppList', {
-		parameters: parameters,
-		onComplete: function(rsp) {
-		updateDropdowns(rsp, 'webapp');
-		}
-		});
-
-		new Ajax.Request(checkUrl + 'getAuthRecordList', {
-		parameters: parameters,
-		onComplete: function(rsp) {
-		updateDropdowns(rsp, 'authRecord');
-		}
-		});
-
-		new Ajax.Request(checkUrl + 'getOptionProfileList', {
-		parameters: parameters,
-		onComplete: function(rsp) {
-		updateDropdowns(rsp, 'optionProfile');
-		}
-		});
-		}
-		}
-
-		function updateDropdowns(response, list){
-		console.log(response);
-		}
-
-		function optionAuthOnChange() {
-
-		if (document.getElementById("authRecord") != null) {
-
-		var otherAuthTr = document.getElementsByName("_.authRecordId")[0].parentNode.parentNode;
-		otherAuthTr.style.display = 'none';
-		if(this.value === "other"||(document.getElementById("authRecord").value == "other")){
-		document.getElementById('authRecordIdDiv').style.display = 'block';
-		otherAuthTr.style.display = 'table-row';
-		}
-		else{
-		document.getElementById('authRecordIdDiv').style.display = 'none';
-		}
-		}
-		}
-
-		function optionProfileOnChange() {
-
-		if (document.getElementById("optionProfile") != null) {
-		var otherAuthTr = document.getElementsByName("_.optionProfileId")[0].parentNode.parentNode;
-		otherAuthTr.style.display = 'none';
-		if(this.value === "other"||(document.getElementById("optionProfile").value == "other")){
-		document.getElementById('profileNameDiv').style.display = 'block';
-		otherAuthTr.style.display = 'table-row';
-		}
-		else{
-		document.getElementById('profileNameDiv').style.display = 'none';
-		}
-		}
-		}
-
-		function optionHoursOnChange(){
-
-		var xHrsTr = document.getElementsByName("_.cancelHours")[0].parentNode.parentNode;
-		xHrsTr.style.display = 'none';
-		if(document.getElementById("cancelOptions").value === "xhours"){
-		document.getElementById('hoursDiv').style.display = 'block';
-		xHrsTr.style.display = 'table-row';
-		}
-		else{
-		document.getElementById('hoursDiv').style.display = 'none';
-		}
-
-		}
-		function optionPlatformOnChange(){
-		var apiServerTr = document.getElementsByName("_.apiServer")[0].parentNode.parentNode;
-		apiServerTr.style.display = 'none';
-
-		if(document.getElementById("platform").value === "PCP"){
-		apiServerTr.style.display = 'table-row';
-		}
-		else{
-		apiServerTr.style.display = 'none';
-		}
-
-		}
-
-
-	</script>
+	<st:adjunct includes="com.qualys.plugins.wasPlugin.WASScanNotifier.config"/>
 
 	<f:block>
-		<div class="qualys_logo">
+		<div class="qualys_logo qualys-was-notifier-config" data-descriptor-url="${descriptor.descriptorFullUrl}/">
 			<img src="${resURL}/plugin/qualys-was/images/logo.png"/>
 		</div>
 	</f:block>
@@ -222,7 +74,7 @@
 		<f:block> <div> Provide details for accessing the Qualys WAS API.  </div> <br /> </f:block>
 
 		<f:entry title="Your Qualys Portal" field="platform" help="/plugin/qualys-was/help/platform.html">
-			<f:select name="platform" id="platform" onChange="optionPlatformOnChange()" />
+			<f:select name="platform" id="platform" />
 		</f:entry>
 		<f:block >
 			<f:entry field="apiServer" title="API Server URL:" help="/plugin/qualys-was/help/apiServer.html">
@@ -231,16 +83,16 @@
 		</f:block >
 
 		<f:entry field="credsId" title=" ${%Credentials}" help="/plugin/qualys-was/help/credentialsId.html">
-			<c:select id="credsId" onchange="getInfoAPI('${descriptor.descriptorFullUrl}/')"/>
+			<c:select id="credsId"/>
 		</f:entry>
 
 		<f:optionalBlock name="useProxy" title="Use Proxy Settings" field="useProxy" inline="true">
 			<f:block> <div style="margin-left:30px;">
 				<f:entry title="Proxy Server:" field="proxyServer" description="Examples: 10.15.201.155, corp.proxyserver.company.com" help="/plugin/qualys-was/help/proxyServer.html" >
-					<f:textbox style="width: 50%; min-width: 320px;" id="proxyServer" onchange="getInfoAPI('${descriptor.descriptorFullUrl}/')" />
+					<f:textbox style="width: 50%; min-width: 320px;" id="proxyServer" />
 				</f:entry>
 				<f:entry title="Proxy Port:" field="proxyPort" help="/plugin/qualys-was/help/proxyPort.html">
-					<f:textbox default="80" style="width: 15%; min-width: 80px;" id="proxyPort" onchange="getInfoAPI('${descriptor.descriptorFullUrl}/')" />
+					<f:textbox default="80" style="width: 15%; min-width: 80px;" id="proxyPort" />
 				</f:entry>
 				<f:entry field="proxyCredentialsId" title=" ${%Credentials}" help="/plugin/qualys-api-security/help/proxyCredentialsId.html">
 					<c:select id="proxyCredentialsId" />
@@ -269,7 +121,7 @@
 	<f:section title="Optional Parameters">
 		<f:block> <div> Provide Optional API parameters required to call LaunchScanAPI  </div> <br /> </f:block>
 		<f:entry title="Authentication Record" field="authRecord" help="/plugin/qualys-was/help/authRecord.html">
-			<f:select name="authRecord" id="authRecord" onChange="optionAuthOnChange()"/>
+			<f:select name="authRecord" id="authRecord"/>
 		</f:entry>
 		<f:block >
 			<div style="display:none" id ="authRecordIdDiv">
@@ -280,7 +132,7 @@
 		</f:block >
 
 		<f:entry title="Option Profile" field="optionProfile" help="/plugin/qualys-was/help/optionProfile.html">
-			<f:select name="optionProfile" id="optionProfile" onChange="optionProfileOnChange()"/>
+			<f:select name="optionProfile" id="optionProfile"/>
 		</f:entry>
 
 		<f:block >
@@ -292,7 +144,7 @@
 		</f:block >
 
 		<f:entry title="Cancel Options" field="cancelOptions" help="/plugin/qualys-was/help/cancelOption.html">
-			<f:select name="cancelOptions" id="cancelOptions" onChange="optionHoursOnChange()"/>
+			<f:select name="cancelOptions" id="cancelOptions"/>
 		</f:entry>
 
 		<f:block >
@@ -304,7 +156,7 @@
 		</f:block >
 		<f:block>
 			<div class="qualys_logo" style="display:none;">
-				<img src="${resURL}/plugin/qualys-was/images/logo.png" onload="docReady1()"/>
+				<img src="${resURL}/plugin/qualys-was/images/logo.png"/>
 			</div>
 		</f:block>
 
@@ -442,8 +294,5 @@
 		</f:block>
 
 	</f:section>
-	<script type="text/javascript">
-
-	</script>
 
 </j:jelly>

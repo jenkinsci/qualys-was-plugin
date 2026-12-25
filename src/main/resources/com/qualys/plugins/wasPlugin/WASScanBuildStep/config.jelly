@@ -53,152 +53,11 @@
 		}
 
 	</style>
-	<script>
-		function docReady1() {
-		var otherAuthTr = document.getElementsByName("_.authRecordId")[0].parentNode.parentNode;
-		var otherOptionTr = document.getElementsByName("_.optionProfileId")[0].parentNode.parentNode;
-		var xHrsTr = document.getElementsByName("_.cancelHours")[0].parentNode.parentNode;
-		var apiServerTr = document.getElementsByName("_.apiServer")[0].parentNode.parentNode;
-		otherOptionTr.style.display = 'none';
-		otherAuthTr.style.display = 'none';
-		xHrsTr.style.display = 'none';
-
-		optionPlatformOnChange();
-		optionAuthOnChange();
-		optionProfileOnChange();
-		optionHoursOnChange();
-
-		apiServerTr.style.display = 'none';
-		if (apiServerTr.next('tr')) {
-		apiServerTr.next('tr').style.display = 'none';
-		}
-
-<!--		document.getElementById("platform").onchange = function(){-->
-<!--		if(this.value === "PCP"){-->
-<!--		apiServerTr.style.display = 'table-row';-->
-<!--		if (apiServerTr.next('tr')) {-->
-<!--		apiServerTr.next('tr').style.display = 'table-row';-->
-<!--		}-->
-<!--		}else{-->
-<!--		apiServerTr.style.display = 'none';-->
-<!--		if (apiServerTr.next('tr')) {-->
-<!--		apiServerTr.next('tr').style.display = 'none';-->
-<!--		}-->
-<!--		}-->
-<!--		}-->
-
-		for(i=1; i &lt; 25; i++){
-		var option = document.createElement("option");
-		option.text = i;
-		option.value = i;
-		var select = document.getElementById("cancelHours");
-		select.appendChild(option);
-		}
-
-<!--		document.getElementById("optionProfile").onchange = function(){-->
-<!--		if(this.value === "other"){-->
-<!--		otherOptionTr.style.display = 'table-row';-->
-<!--		if (otherOptionTr.next()) {-->
-<!--		otherOptionTr.next().style.display='table-row';-->
-<!--		}-->
-<!--		}else{-->
-<!--		otherOptionTr.style.display = 'none';-->
-<!--		if (otherOptionTr.next()) {-->
-<!--		otherOptionTr.next().style.display='none';-->
-<!--		}-->
-<!--		}-->
-<!--		}-->
-<!--		document.getElementById("authRecord").onchange = function(){-->
-<!--			if(this.value === "other"){-->
-<!--			otherAuthTr.style.display = 'table-row';-->
-<!--				if (otherAuthTr.next()) {-->
-<!--				otherAuthTr.next().style.display='table-row';-->
-<!--				}-->
-<!--			}else{-->
-<!--			otherAuthTr.style.display = 'none';-->
-<!--			if (otherAuthTr.next()) {-->
-<!--				otherAuthTr.next().style.display='none';-->
-<!--			}-->
-<!--			}-->
-<!--		}-->
-<!--		document.getElementById("cancelOptions").onchange = function(){-->
-<!--		if(this.value === "xhours")-->
-<!--		xHrsTr.style.display = 'table-row';-->
-<!--		else-->
-<!--		xHrsTr.style.display = 'none';-->
-<!--		}-->
-
-
-		for(i=1; i &lt; 25; i++){
-		var option = document.createElement("option");
-		option.text = i;
-		option.value = i;
-		var select = document.getElementById("cancelHours");
-		select.appendChild(option);
-		}
-		}
-		function optionPlatformOnChange(){
-
-		var apiServerTr = document.getElementsByName("_.apiServer")[0].parentNode.parentNode;
-		apiServerTr.style.display = 'none';
-
-		if(document.getElementById("platform").value === "PCP"){
-		apiServerTr.style.display = 'table-row';
-		}
-		else{
-		apiServerTr.style.display = 'none';
-		}
-
-		}
-
-		function optionAuthOnChange() {
-
-		if (document.getElementById("authRecord") != null) {
-
-		var otherAuthTr = document.getElementsByName("_.authRecordId")[0].parentNode.parentNode;
-		otherAuthTr.style.display = 'none';
-		if(this.value === "other"||(document.getElementById("authRecord").value == "other")){
-		document.getElementById('authRecordIdDiv').style.display = 'block';
-		otherAuthTr.style.display = 'table-row';
-		}
-		else{
-		document.getElementById('authRecordIdDiv').style.display = 'none';
-		}
-		}
-		}
-
-		function optionProfileOnChange() {
-		var otherAuthTr = document.getElementsByName("_.optionProfileId")[0].parentNode.parentNode;
-		otherAuthTr.style.display = 'none';
-		if(this.value === "other"||(document.getElementById("optionProfile").value == "other")){
-		document.getElementById('profileNameDiv').style.display = 'block';
-		otherAuthTr.style.display = 'table-row';
-		}
-		else{
-		document.getElementById('profileNameDiv').style.display = 'none';
-		}
-		}
-
-		function optionHoursOnChange(){
-
-		var xHrsTr = document.getElementsByName("_.cancelHours")[0].parentNode.parentNode;
-		xHrsTr.style.display = 'none';
-		if(document.getElementById("cancelOptions").value === "xhours"){
-		document.getElementById('hoursDiv').style.display = 'block';
-		xHrsTr.style.display = 'table-row';
-		}
-		else{
-		document.getElementById('hoursDiv').style.display = 'none';
-		}
-
-		}
-
-
-	</script>
+	<st:adjunct includes="com.qualys.plugins.wasPlugin.WASScanBuildStep.config"/>
 
 	<f:block>
-		<div class="qualys_logo">
-			<img src="${resURL}/plugin/qualys-was/images/logo.png" onload="docReady1()"/>
+		<div class="qualys_logo qualys-was-build-step-config">
+			<img src="${resURL}/plugin/qualys-was/images/logo.png"/>
 		</div>
 	</f:block>
 
@@ -206,7 +65,7 @@
 		<f:block> <div> Provide details for accessing the Qualys WAS API.  </div> <br /> </f:block>
 
 		<f:entry title="Your Qualys Portal" field="platform" help="/plugin/qualys-was/help/platform.html">
-			<select name="platform" id="platform" onChange="optionPlatformOnChange()">
+			<select name="platform" id="platform">
 				<j:forEach var="d" items="${descriptor.getPlatforms()}" varStatus="loop">
 					<option value="${d.code}">${d.name}</option>
 				</j:forEach>
@@ -261,7 +120,7 @@
 	<f:section title="Optional Parameters">
 		<f:block> <div> Provide Optional API parameters required to call LaunchScanAPI  </div> <br /> </f:block>
 		<f:entry title="Authentication Record" field="authRecord" help="/plugin/qualys-was/help/authRecord.html">
-			<select name="authRecord" id="authRecord"  onChange="optionAuthOnChange()">
+			<select name="authRecord" id="authRecord">
 				<option value="none">None</option>
 				<option value="useDefault">Use Default</option>
 				<option value="other">Other</option>
@@ -276,7 +135,7 @@
 		</f:block >
 
 		<f:entry title="Option Profile" field="optionProfile" help="/plugin/qualys-was/help/optionProfile.html">
-			<select name="optionProfile" id="optionProfile" onChange="optionProfileOnChange()">
+			<select name="optionProfile" id="optionProfile">
 				<option value="useDefault">Use Default</option>
 				<option value="other">Other</option>
 			</select>
@@ -290,7 +149,7 @@
 		</f:block >
 
 		<f:entry title="Cancel Options" field="cancelOptions" help="/plugin/qualys-was/help/cancelOption.html">
-			<select name="cancelOptions" id="cancelOptions" onChange="optionHoursOnChange()">
+			<select name="cancelOptions" id="cancelOptions">
 				<option value="none">None</option>
 				<option value="xhours">Cancel After X Hours</option>
 			</select>
@@ -304,7 +163,7 @@
 		</f:block >
 		<f:block>
 			<div class="qualys_logo" style="display:none;">
-				<img src="${resURL}/plugin/qualys-was/images/logo.png" onload="docReady1()"/>
+				<img src="${resURL}/plugin/qualys-was/images/logo.png"/>
 			</div>
 		</f:block>
 

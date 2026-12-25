@@ -92,7 +92,7 @@
 								</div>
 								
 								<!-- <span id="resultsStatusDiv"></span> -->
-								<div id="refresh_status" style="float:left;"> <a href="" onclick="refresh()">Refresh Status</a></div>
+								<div id="refresh_status" style="float:left;"> <a href="" id="refresh_status_link">Refresh Status</a></div>
 								<div id="statusSpinner" style="float:left;">
 							      <img src="${imagesURL}/spinner.gif" /> Fetching Scan Status...
 							    </div>
@@ -206,101 +206,8 @@
 			</div>
 		</div>
 	
-	<script type="text/javascript">
-		jQuery("#vulnerabilities").hide();
-		
-		var myAction= <st:bind value="${it}" />
-		var spinner = document.getElementById("statusSpinner");
-		var refreshLink = document.getElementById("refresh_status");
-		var reportDiv = document.getElementById("reportContainer");
-		var spinner1 = document.getElementById("resultsStatusSpinner");
-		var resultContent = document.getElementById("resultContents");
-		var chartWidgetsDiv = document.getElementById("charts-widgets");
-		
-		var scanResults;
-		
-		spinner.style.display="block";
-		getStatus();
-		
-		jQuery("td#vulns #vulnsCount-link").on("click", function(e){
-			jQuery(".left-pill-item.vulns").click();
-			return false;
-		});
-       
-       jQuery(".left-pill-item").on("click", function(e){
-			var selected = jQuery(this).hasClass("selected");
-			if(!selected) {
-				jQuery(".left-pill-item").removeClass("selected");
-				window.scrollTo(0, 0);
-				jQuery(".reports-main-content").hide();
-				jQuery(this).addClass("selected");
-				if(jQuery(this).hasClass("vulns")){
-					jQuery("#vulnerabilities").show();
-				}
-				if(jQuery(this).hasClass("summary")){
-					jQuery("#build-summary").show();
-				}
-			}
-		});
-      	
-      	function showReport(scanResults){
-      		reportDiv.style.display = "block";
-      		chartWidgetsDiv.style.display = "block";
-      		spinner1.style.display = "none";
-      		resultContent.style.display="block";
-         	document.getElementById("scanResultsStats").style.display="block";
-         	document.getElementById("scanRef").style.display="table-cell";
-         	document.getElementById("targetUrlTR").style.display="table-cell";
-			var valArr = ["resultsStatus", "nbRequests", "authStatus", "reference", "linksCrawled", "scanDuration", "vulns", "igs", "sensitiveContents","targetUrl"];       	
-			for (i = 0; i &lt; valArr.length; i++) {
-				if(valArr[i] === "vulns") {
-					document.getElementById("vulnsCount").innerHTML = scanResults[valArr[i]];
-					document.getElementById("vulnsCount-link").innerHTML = scanResults[valArr[i]];
-				}else{
-					document.getElementById(valArr[i]).innerHTML = scanResults[valArr[i]];
-					if(valArr[i] === "authStatus" &amp;&amp; scanResults[valArr[i]] == "NONE") document.getElementById("authStatus").innerHTML = "Not Used";
-					if(valArr[i] === "targetUrl"){
-						document.getElementById(valArr[i]).setAttribute("href", scanResults[valArr[i]]);
-					}
-				}
-			}
-      	}
-      	
-      	function getStatus() {
-      		
-             	spinner.style.display="none";
-             	var a = ${it.status};
-             	var statusVal = document.getElementById("status_value");
-             	
-             	statusVal.innerHTML = a.value;
-             	document.getElementById("reference").innerHTML = a.reference;
-             	document.getElementById("targetUrl").innerHTML = a.targetUrl;
-             	if(a.targetUrl) document.getElementById("targetUrl").setAttribute("href",a.targetUrl);
-             	document.getElementById("scanRef").style.display="table-cell";
-	            document.getElementById("targetUrlTR").style.display="table-cell";
-             	statusVal.classList.add(a.cssClass);
-             	if("resultsStatus" in a){
-             		var rsElement = document.getElementById("resultsStatusDiv");
-             		rsElement.innerHTML = "[ " + a.resultsStatus + " ]";
-             		rsElement.style.display="block";
-             		rsElement.style.float="left";
-             	}
-             	
-             	if(a.cssClass === "success"){
-             		refreshLink.style.display = "none";
-             		reportDiv.style.display = "block";
-             		chartWidgetsDiv.style.display = "block";
-             		scanResults = ${it.scanResult};
-             		showReport(scanResults);
-             		drawVulnsCharts(scanResults)
-             		showEvaluationSummary(scanResults);
-             		showVulnsTable(scanResults);
-             	}else{
-             		refreshLink.style.display = "block";
-             	}
-         }
-      	
-	</script>
+	<div id="qualys-was-report-data" data-status="${it.status}" data-scan-result="${it.scanResult}" hidden="hidden" />
+	<script type="text/javascript" src="${resURL}/plugin/qualys-was/js/report-init.js"></script>
 
 </l:main-panel>
 </l:layout>
